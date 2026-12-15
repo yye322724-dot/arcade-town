@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 設定行動裝置視口，避免雙指縮放干擾觸控操作 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D 小鎮與電玩店</title>
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- 使用本地 importmap 指定 "three" 指向 ./lib/three.module.js，不連外網 CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D 畫布容器 -->
+  <div id="canvas-container"></div>
+
+  <!-- 過關橫幅（畫面最上方中央） -->
+  <div id="clear-banner" class="hidden"></div>
+
+  <!-- 互動提示文字（桌機在下方中央；手機模式會移到上方） -->
+  <div id="prompt-box" class="hidden">按 E 開門</div>
+
+  <!-- 進門／切畫面時的黑幕轉場 -->
+  <div id="fade-overlay" class="hidden"></div>
+
+  <!-- 全螢幕蓋在 3D 畫面上方的 p5.js 遊戲 iframe -->
+  <iframe id="game-frame" src="about:blank" class="hidden" title="電玩店闖關遊戲"></iframe>
+
+  <!-- 手機／觸控操作控制區（F12 切換手機模式或小螢幕時顯示） -->
+  <div id="mobile-controls" aria-hidden="true">
+    <!-- 左下角方向鍵 -->
+    <div id="dpad">
+      <button type="button" class="dpad-btn up" data-dir="up" aria-label="向上">↑</button>
+      <button type="button" class="dpad-btn left" data-dir="left" aria-label="向左">←</button>
+      <button type="button" class="dpad-btn right" data-dir="right" aria-label="向右">→</button>
+      <button type="button" class="dpad-btn down" data-dir="down" aria-label="向下">↓</button>
+    </div>
+
+    <!-- 右下角圓形 E 開門按鈕 -->
+    <button type="button" id="btn-e" aria-label="開門">E</button>
+  </div>
+
+  <!-- 載入主程式模組 -->
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
